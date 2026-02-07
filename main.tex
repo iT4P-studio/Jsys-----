@@ -1,0 +1,265 @@
+\documentclass[a4paper,11pt,uplatex]{jsarticle}
+
+\usepackage[dvipdfmx,margin=15mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipdfmx]{hyperref}
+\usepackage[dvipdfmx]{xcolor}
+\usepackage{filemod}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue
+}
+
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.2em,topsep=0.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setcounter{tocdepth}{2}
+\newcommand{\nxfiveurl}{\url{https://contents.sony.jp/professional/manual_pdf/c_c/HXR-NX5R_OM_4599313021.pdf}}
+
+\begin{document}
+\begin{flushright}
+  {\small 最終更新日: \filemodprintdate{main.tex}}
+\end{flushright}
+\begin{center}
+  {\LARGE\bfseries ビデオカメラ設定講習 レジュメ}
+\end{center}
+\vspace{0.5em}
+\tableofcontents
+\vspace{0.5em}
+
+\section{撮影の基本設定と参考値}
+NX5R取扱説明書: \nxfiveurl
+
+\subsection{バッテリー残量 / 予備バッテリー / AC電源接続}
+\textbf{用語解説:} AC電源接続は、ACアダプターから給電して長時間の収録を安定化する運用。\\
+バッテリー残量を確認し、予備バッテリーを準備する。固定現場や長時間運用ではAC給電も併用する。\\
+\textbf{NX5Rの場合の設定方法（取説 p.19）}\\
+バッテリー装着・充電状態を確認し、必要に応じてACアダプターを接続して電源を確保する。
+
+\subsection{メモリーカードフォーマット}
+\textbf{用語解説:} フォーマットは、記録メディアを初期化して撮影用に整える操作。\\
+\begin{itemize}
+  \item 挿入前にwrite lockの解除を確認する
+  \item カードを刺した時は必ずフォーマットする
+  \item 録画終了時はアクセスランプが消えるのを待ってカードを抜く
+  \item 必ずwrite lockをして渡す
+  \item バックアップが終わったらwrite lockを解除する
+\end{itemize}
+\begin{figure}[h]
+  \centering
+  \setlength{\unitlength}{1mm}
+  \begin{picture}(140,42)
+    \linethickness{0.2mm}
+    \put(0,0){\framebox(140,42){}}
+    \put(70,1){\line(0,1){40}}
+    \put(4,38){\makebox(0,0)[l]{\small 撮影前（解除）}}
+    \put(74,38){\makebox(0,0)[l]{\small 受け渡し時（LOCK）}}
+
+    % left panel: unlocked
+    \put(6,8){\line(1,0){24}}
+    \put(6,8){\line(0,1){26}}
+    \put(6,34){\line(1,0){20}}
+    \put(26,34){\line(1,-1){4}}
+    \put(30,30){\line(0,-1){22}}
+    \put(10,26){\framebox(16,5){}}
+    \put(10,19){\makebox(0,0)[l]{\tiny SD CARD}}
+    \put(5,21){\framebox(2,8){}}
+    \put(5,26){\rule{2mm}{2mm}}
+    \put(33,32){\makebox(0,0)[l]{\scriptsize 切り欠き}}
+    \put(32,31){\line(-1,0){1}}
+    \put(31,31){\line(0,-1){2}}
+    \put(31,24){\vector(1,0){10}}
+    \put(42,17){\framebox(10,14){}}
+    \put(42.5,27){\framebox(9,3){}}
+    \put(47,15){\makebox(0,0)[c]{\small UNLOCK}}
+    \put(47,11){\makebox(0,0)[c]{\small 書き込み可}}
+
+    % right panel: locked
+    \put(76,8){\line(1,0){24}}
+    \put(76,8){\line(0,1){26}}
+    \put(76,34){\line(1,0){20}}
+    \put(96,34){\line(1,-1){4}}
+    \put(100,30){\line(0,-1){22}}
+    \put(80,26){\framebox(16,5){}}
+    \put(80,19){\makebox(0,0)[l]{\tiny SD CARD}}
+    \put(75,21){\framebox(2,8){}}
+    \put(75,22){\rule{2mm}{2mm}}
+    \put(101,24){\vector(1,0){10}}
+    \put(112,17){\framebox(10,14){}}
+    \put(112.5,19){\framebox(9,3){}}
+    \put(117,15){\makebox(0,0)[c]{\small LOCK}}
+    \put(117,11){\makebox(0,0)[c]{\small 書き込み禁止}}
+
+    \put(4,4){\makebox(0,0)[l]{\small ※左側面の小スイッチがwrite lock}}
+  \end{picture}
+  \caption{write lockスイッチ位置のイメージ}
+\end{figure}
+\textbf{NX5Rの場合の設定方法（取説 p.28--29, p.85）}\\
+カード挿入後に認識を確認し、MENUからMEDIA FORMATを実行する。取り外し時はアクセスランプ消灯後に行う。
+
+\subsection{同時記録}
+\textbf{用語解説:} 同時記録は、2枚のカードへ同じ映像を同時に記録するバックアップ運用。\\
+重要収録では同時記録を基本にし、片側メディア障害のリスクを下げる。\\
+\textbf{NX5Rの場合の設定方法（取説 p.32--33）}\\
+記録モード設定で同時記録（SIMUL REC）を選択し、カードA/Bの両方に記録する。
+
+\subsection{レンズ・フィルターの汚れ}
+\textbf{用語解説:} レンズ面やフィルター面の汚れは、白っぽさやフレア低下の原因になる。\\
+撮影前に必ず目視し、ブロアーやクロスで清掃する。\\
+\textbf{NX5Rの場合の設定方法（取説 p.137）}\\
+お手入れ手順に従い、レンズや外装を清掃してから撮影を開始する。
+
+\subsection{日時設定}
+\textbf{用語解説:} 日時設定はメタデータの時刻基準で、素材管理や編集時の照合に使う。\\
+時刻ずれ防止のため、収録前に日時を確認する。\\
+\textbf{NX5Rの場合の設定方法（取説 p.24）}\\
+CLOCK SETで日時を設定し、現場開始前に再確認する。
+
+\subsection{録画設定}
+\textbf{用語解説:} 録画設定は、解像度や圧縮方式を含む記録の基本設定。\\
+1920×1080を基本にし、FILE FORMATはXAVC S HDを推奨する。メモリーカード容量や録画可能時間が厳しい場合はAVCHDを選択する。\\
+\textbf{NX5Rの場合の設定方法（取説 p.38, p.94--96）}\\
+MENU $\rightarrow$ REC/OUT SET $\rightarrow$ REC SET $\rightarrow$ FILE FORMAT / REC FORMATで設定する。1920×1080での収録を基本に固定する。
+
+\subsection{フレームレート}
+\textbf{用語解説:} フレームレートは1秒あたりのコマ数で、動きの見え方を決める。\\
+30p（29.97p）を推奨。\\
+\textbf{NX5Rの場合の設定方法（取説 p.38, p.94--96）}\\
+MENU $\rightarrow$ REC/OUT SET $\rightarrow$ REC SET $\rightarrow$ REC FORMATで30pを選択する（表示30は実レート29.97p）。
+
+\subsection{シャッタースピード}
+\textbf{用語解説:} シャッタースピードは、動体ブレ量と明るさに影響する露光時間。\\
+日中は1/100（表示100）、夜間は1/50（表示50）を目安にする。\\
+\textbf{NX5Rの場合の設定方法（取説 p.40）}\\
+AUTO/MANUALをMANUALにし、SHUTTERボタンで値を表示してSEL/SETダイヤルで調整する。
+
+\subsection{ゲイン（ISO感度）}
+\textbf{用語解説:} ゲイン（ISO感度）は映像信号の増幅量で、上げるほど明るいがノイズも増える。\\
+なるべく0dBに近い値で運用し、暗い場合は少しずつ上げる。\\
+\textbf{NX5Rの場合の設定方法（取説 p.40, p.90）}\\
+AUTO/MANUALをMANUALにし、GAINボタン＋L/M/Hスイッチで切り替える。MENU $\rightarrow$ CAMERA SET $\rightarrow$ GAIN SETでL/M/HのdB値を事前設定する。
+
+\subsection{NDフィルター}
+\textbf{用語解説:} NDフィルターは、色を変えずに入る光量だけを減らす減光フィルター。\\
+基本は0（なし、OFF）で、GAINも0dB、IRISを絞って（数値を大きくして）も明るい場合は、NDを1 $\rightarrow$ 2 $\rightarrow$ 3の順に段階的に入れていく。\\
+\textbf{NX5Rの場合の設定方法（取説 p.41）}\\
+ND FILTERスイッチ（OFF/1/2/3）で切り替える。急に深いNDにせず、1段ずつ判断して露出を合わせる。
+
+\subsection{アイリス}
+\textbf{用語解説:} アイリス（絞り）はレンズの開口で、F値が小さいほど明るく、F値が大きいほど暗くなる。\\
+適正露出になるように調整し、数値を大きくすると絞り込む。基本的にまずIRISで露出を調整する。ただ、GAINを上げている状態でIRISを絞って暗くするくらいなら、GAINを下げてIRISを開けた方が画質が良くなる。\\
+\textbf{NX5Rの場合の設定方法（取説 p.39）}\\
+AUTO/MANUALをMANUALにし、IRISボタンを押してIRIS値を表示、IRISリングで調整する。
+
+\subsection{ホワイトバランス}
+\textbf{用語解説:} ホワイトバランスは、照明色に合わせて白を白として再現する色温度設定。\\
+ケルビン指定を基本に、スイッチャーがモニターを見ながら微調整する。晴天時は5000Kを開始点にし、白が青くもオレンジでもない状態へ合わせる。\\
+\textbf{NX5Rの場合の設定方法（取説 p.42, p.90）}\\
+AUTO/MANUALをMANUALにし、WHT BALボタンとB/A/PRESET切替を使用。PRESET側でWB TEMP SETを使ってケルビン値を調整する。
+
+\subsection{フォーカス}
+\textbf{用語解説:} フォーカスは、被写体を最もシャープに見せるピント位置の調整。\\
+FIXはMFで固定、ワークはAFを推奨。\\
+\textbf{NX5Rの場合の設定方法（取説 p.35）}\\
+FIX: FOCUSスイッチをMANにしてフォーカスリングで固定。WORK: FOCUSスイッチをAUTOにし、必要時はPUSH AUTO/FOCUS HOLDを併用する。
+
+\subsection{手ブレ補正}
+\textbf{用語解説:} 手ブレ補正は、微小な揺れを補正して映像のぶれを抑える機能。\\
+三脚に乗せる場合は基本OFF。イントレに乗せたときに揺れが気になる場合はONにする。\\
+\textbf{NX5Rの場合の設定方法（取説 p.91）}\\
+MENU $\rightarrow$ CAMERA SET $\rightarrow$ STEADYSHOTで切り替える。固定画ではOFFを基本にし、微振動が出る環境のみONを検討する。
+
+\subsection{マイク / 音声}\label{subsec:audio}
+\textbf{用語解説:} 音声設定は、入力種別・レベル・チャンネルを適正化して聞き取りやすい収録を作る調整。\\
+音声入力の種類とレベルを撮影前に必ず合わせる。モニター上のメーターを確認して最大音量時にメーターが黄色に振れる程度を目安にし、赤に触れないようにする。また、必ずイヤホンをカメラに1度指して両耳で音が聞こえてるか、適切か確認する。スイッチャーは最終的に音に責任を持って、「片耳しか聞こえてない」「音割れしている」などを防止する\\
+\textbf{ファンタム電源の判断基準}\\
+電源が必要なコンデンサーマイクはMIC+48V、電源不要のダイナミックマイクはMIC、外部ミキサーや受信機のライン出力はLINEを選ぶ。\\
+\textbf{NX5Rの場合の設定方法（取説 p.46--48, p.99--100, p.103）}\\
+INPUT1/2のLINE/MIC/MIC+48Vは、ライン出力機器ならLINE、外部マイク（ファンタム不要）ならMIC、+48V給電が必要な外部マイクならMIC+48Vに設定する。CH1/CH2のINT MIC/EXT/MI SHOEスイッチはEXTに設定する。ボリュームはAUTO/MAN（CH1/CH2）をMANUALにして手動でとり、接続したマイクに合わせてファンタム電源の有無を確認する。必要に応じてAUDIO SET $\rightarrow$ XLR SET（INPUT CH SELECT / INPUT TRIM）も調整する。
+\begin{figure}[h]
+  \centering
+  \setlength{\unitlength}{1mm}
+  \begin{picture}(150,36)
+    \linethickness{0.2mm}
+    \put(0,0){\framebox(150,36){}}
+    \put(1,13){\line(1,0){148}}
+
+    \put(2,31){\makebox(72,0)[l]{\small\textbf{\shortstack[l]{メニューの [XLR SET] の\\{}[INPUT CH SELECT] の設定}}}}
+    \put(79,31){\makebox(67,0)[l]{\small\textbf{CH1、CH2に録音される音声}}}
+
+    \put(2,22){\makebox(44,0)[l]{INPUT1/INPUT2}}
+    \put(52,22){\makebox(24,0)[l]{INPUT1}}
+    \put(52,17){\makebox(24,0)[l]{INPUT2}}
+    \put(100,22){\circle*{1.6}}
+    \put(102,22){\vector(1,0){9}}
+    \put(113,22){\makebox(14,0)[l]{CH1}}
+    \put(100,17){\circle*{1.6}}
+    \put(102,17){\vector(1,0){9}}
+    \put(113,17){\makebox(14,0)[l]{CH2}}
+
+    \put(2,5){\makebox(44,0)[l]{INPUT1/INPUT1}}
+    \put(52,5){\makebox(24,0)[l]{INPUT1}}
+    \put(100,8){\circle*{1.6}}
+    \put(102,8){\line(1,0){3}}
+    \put(105,8){\line(0,-1){5}}
+    \put(105,8){\vector(1,0){6}}
+    \put(105,3){\vector(1,0){6}}
+    \put(113,8){\makebox(14,0)[l]{CH1}}
+    \put(113,3){\makebox(14,0)[l]{CH2}}
+  \end{picture}
+  \caption{XLR SETのINPUT CH SELECTとCH1/CH2の割り当て}
+\end{figure}
+
+\subsection{画面アイコン（取説 p.15）}
+\textbf{用語解説:} 撮影画面には、設定状態や残量を示すアイコンが表示される。\\
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.88\linewidth]{fig/nx5r_screen.png}
+  \caption{撮影画面アイコンの表示例}
+\end{figure}
+\textbf{補足:} 表示される数値や位置は設定や状態により変化する。
+\textbf{NX5Rの場合の設定方法（取説 p.15, p.102--103）}\\
+LCD/EVFの画面表示でアイコンを確認する。表示項目はDISPLAY SET（CAMERA DATA DISPLAY / AUDIO LEVEL DISPLAY など）でON/OFFできる。
+
+\section{よくある失敗と対策}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+失敗例 & 対策 \\
+\midrule
+白飛び・黒つぶれ & ヒストグラム/ゼブラで確認し、露出を再調整 \\
+色味がショットごとに変わる & WBを固定して再撮影、照明条件も統一 \\
+AFの迷いでピントが行き来する & MFに切替、ピーキングと拡大表示で確認 \\
+音割れ・小さすぎる音 & 録音レベル調整、必要ならリミッター設定を有効化 \\
+手ブレが目立つ & 三脚・一脚・手ブレ補正を用途別に使い分ける \\
+スイッチャーに画が来ない & 出力端子（HDMI/SDI）と出力フォーマットを確認し、必要に応じてプログレッシブ/インターレースを合わせる \\
+スイッチャーに行く画に設定情報が載る & 出力設定でHDMI/SDIの画面表示（OSD/情報表示）をOFFにする \\
+\bottomrule
+\end{tabularx}
+
+\section{撮影前 最終チェックリスト}
+\begin{itemize}
+  \item[[\hspace{1em}]] 録画設定（1920×1080 / 30p）を確認した
+  \item[[\hspace{1em}]] シャッター速度が意図通り
+  \item[[\hspace{1em}]] ゲイン（ISO感度）が上がりすぎていない
+  \item[[\hspace{1em}]] NDを段階的に調整した（OFF $\rightarrow$ 1 $\rightarrow$ 2 $\rightarrow$ 3）
+  \item[[\hspace{1em}]] WBが固定されている
+  \item[[\hspace{1em}]] フォーカス確認（目視 + モニター）
+  \item[[\hspace{1em}]] 三脚時は手ブレ補正OFF、必要時のみONを確認した
+  \item[[\hspace{1em}]] 音声メーターが黄色の範囲でピークし、赤に触れていない
+  \item[[\hspace{1em}]] ファンタム設定（MIC/MIC+48V/LINE）が入力機器と一致している
+  \item[[\hspace{1em}]] スイッチャーのマルチビューを確認してすべてのカメラの映像が揃っていることを確認した
+\end{itemize}
+
+\section{参考リンク}
+\begin{itemize}
+  \item SONY HXR-NX5R 取扱説明書（本文冒頭のURL参照）
+\end{itemize}
+
+\vfill
+
+\end{document}
